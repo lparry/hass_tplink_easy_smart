@@ -22,8 +22,14 @@ from .const import (
     URL_POE_SETTINGS_SET,
     URL_PORT_SETTINGS_SET,
     URL_PORTS_SETTINGS_GET,
+    URL_SYSTEM_REBOOT_SET,
 )
-from .coreapi import TpLinkWebApi, VariableType
+from .coreapi import (
+    APICALL_ERRCAT_DISCONNECTED,
+    ApiCallError,
+    TpLinkWebApi,
+    VariableType,
+)
 from .utils import TpLinkFeaturesDetector
 
 _LOGGER = logging.getLogger(__name__)
@@ -338,3 +344,19 @@ class TpLinkApi:
         }
         result = await self._core_api.post(URL_POE_PORT_SETTINGS_SET, data)
         _LOGGER.debug("POE_PORT_SETTINGS_SET_RESULT: %s", result)
+
+    async def reboot(self, save_config: bool = False) -> None:
+        """Reboot the switch."""
+        data = {
+            "reboot_op": "reboot",
+            "save_op": str(save_config).lower(),
+        }
+
+        try:
+            result = await self._core_api.post(URL_SYSTEM_REBOOT_SET, data)
+            _LOGGER.debug("SYSTEM_REBOOT_SET_RESULT: %s", result)
+        except ApiCallError as ex:
+            if ex.category == APICALL_ERRCAT_DISCONNECTED:
+                _LOGGER.debug("Switch disconnected during reboot request")
+                return
+            raise

@@ -25,6 +25,7 @@ _FIELD_PORT_NUMBER: Final = "port_number"
 _FIELD_ENABLED: Final = "enabled"
 _FIELD_PRIORITY: Final = "priority"
 _FIELD_MANUAL_POWER_LIMIT: Final = "manual_power_limit"
+_FIELD_SAVE_CONFIG: Final = "save_config"
 
 _CV_MAC_ADDR: Final = cv.matches_regex("^([A-Fa-f0-9]{2}\\:){5}[A-Fa-f0-9]{2}$")
 
@@ -50,6 +51,7 @@ _POE_POWER_LIMIT_MAP: dict[str, PoePowerLimit | None] = {
 class ServiceNames(StrEnum):
     SET_GENERAL_POE_LIMIT = "set_general_poe_limit"
     SET_PORT_POE_SETTINGS = "set_port_poe_settings"
+    REBOOT_SWITCH = "reboot_switch"
 
 
 @dataclass
@@ -87,6 +89,15 @@ SERVICES = [
                 vol.Optional(_FIELD_MANUAL_POWER_LIMIT): vol.Any(
                     vol.Coerce(float), vol.Coerce(int)
                 ),
+            }
+        ),
+    ),
+    ServiceDescription(
+        name=ServiceNames.REBOOT_SWITCH,
+        schema=vol.Schema(
+            {
+                vol.Required(_FIELD_MAC_ADDRESS): _CV_MAC_ADDR,
+                vol.Optional(_FIELD_SAVE_CONFIG, default=False): vol.Coerce(bool),
             }
         ),
     ),
@@ -170,6 +181,30 @@ async def _async_set_port_poe_settings(hass: HomeAssistant, service: ServiceCall
         raise HomeAssistantError(str(ex))
 
 
+async def _async_reboot_switch(hass: HomeAssistant, service: ServiceCall):
+    """Service to reboot the switch."""
+    device_mac = service.data[_FIELD_MAC_ADDRESS].upper()
+
+    coordinator = _find_coordinator(hass, device_mac)
+    if not coordinator:
+        raise HomeAssistantError(
+            f"Can not find coordinator with mac address '{device_mac}'"
+        )
+
+    _LOGGER.debug(
+        "Service '%s' called for mac '%s' with name %s",
+        service.service,
+        device_mac,
+        coordinator.name,
+    )
+
+    try:
+        save_config: bool = service.data[_FIELD_SAVE_CONFIG]
+        await coordinator.async_reboot(save_config)
+    except Exception as ex:
+        raise HomeAssistantError(str(ex))
+
+
 # ---------------------------
 #   _change_instances_count
 # ---------------------------
@@ -196,10 +231,10 @@ async def async_setup_services(hass: HomeAssistant, config_entry: ConfigEntry) -
 
         if service_name == ServiceNames.SET_GENERAL_POE_LIMIT:
             await _async_set_general_poe_limit(hass, service)
-
-        if service_name == ServiceNames.SET_PORT_POE_SETTINGS:
+        elif service_name == ServiceNames.SET_PORT_POE_SETTINGS:
             await _async_set_port_poe_settings(hass, service)
-
+        elif service_name == ServiceNames.REBOOT_SWITCH:
+            await _async_reboot_switch(hass, service)
         else:
             raise ServiceNotFound(DOMAIN, service_name)
 

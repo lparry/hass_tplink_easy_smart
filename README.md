@@ -60,8 +60,8 @@ Advanced settings include:
 |                                          Name                                           |  Default   |
 |-----------------------------------------------------------------------------------------|------------|
 | Update interval                                                                         | 30 seconds |
-| Enabling or disabling [port state switches](docs/controls.md#port-state-switch)         |  Disabled  |
-| Enabling or disabling [port PoE state switches](docs/controls.md#port-poe-state-switch) |  Disabled  |
+| Enabling or disabling [port state switches](docs/controls.md#port-state-switch)         |  Enabled   |
+| Enabling or disabling [port PoE state switches](docs/controls.md#port-poe-state-switch) |  Enabled   |
 
 
 ![Options 1/2](docs/images/options_1.png)
@@ -83,9 +83,11 @@ Advanced settings include:
 
 * Port state ([read more](docs/controls.md#port-state-switch))
 * Port PoE state ([read more](docs/controls.md#port-poe-state-switch))
+* Reboot button ([read more](docs/controls.md#reboot-button))
 
 
 ## Services
 
 * Set the PoE power limit ([read more](docs/services.md#set-the-poe-power-limit))
 * Set PoE settings for a specific port ([read more](docs/services.md#set-poe-settings-for-a-specific-port))
+* Reboot the switch ([read more](docs/services.md#reboot-the-switch))

@@ -216,3 +216,7 @@ class TpLinkDataUpdateCoordinator(DataUpdateCoordinator):
         )
         await self._update_port_poe_states()
         self.async_update_listeners()
+
+    async def async_reboot(self, save_config: bool = False) -> None:
+        """Reboot the switch."""
+        await self._api.reboot(save_config)
