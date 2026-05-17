@@ -41,3 +41,18 @@ data:
 Sets PoE settings for a specific port. 
 
 `manual_power_limit` value is limited to the range `[1..30]` and will be ignored if `power_limit` is not set to `Manual`
+
+
+## Reboot the switch
+
+Service name: `tplink_easy_smart.reboot_switch`
+
+Example:
+```yaml
+service: tplink_easy_smart.reboot_switch
+data:
+  mac_address: 11:22:33:AA:BB:CC
+  save_config: false
+```
+
+Reboots the switch. Set `save_config: true` to request a config save before rebooting.

@@ -83,9 +83,11 @@ Advanced settings include:
 
 * Port state ([read more](docs/controls.md#port-state-switch))
 * Port PoE state ([read more](docs/controls.md#port-poe-state-switch))
+* Reboot button ([read more](docs/controls.md#reboot-button))
 
 
 ## Services
 
 * Set the PoE power limit ([read more](docs/services.md#set-the-poe-power-limit))
 * Set PoE settings for a specific port ([read more](docs/services.md#set-poe-settings-for-a-specific-port))
+* Reboot the switch ([read more](docs/services.md#reboot-the-switch))

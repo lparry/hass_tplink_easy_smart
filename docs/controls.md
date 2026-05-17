@@ -25,3 +25,12 @@ There are several switches:
 * `switch.<integration_name>_port_<port_number>_poe_enabled`
 
 _Note: don't use this feature if you don't know what you are doing._
+
+## Buttons
+
+### Reboot button
+
+The component adds a reboot button for the switch:
+* `button.<integration_name>_reboot`
+
+Pressing the button sends the same reboot request as the switch web UI.
