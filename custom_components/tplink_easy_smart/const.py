@@ -17,8 +17,8 @@ DEFAULT_PASS: Final = ""
 DEFAULT_NAME: Final = "TP-Link Switch"
 DEFAULT_VERIFY_SSL: Final = False
 DEFAULT_SCAN_INTERVAL: Final = 30
-DEFAULT_PORT_STATE_SWITCHES: Final = False
-DEFAULT_POE_STATE_SWITCHES: Final = False
+DEFAULT_PORT_STATE_SWITCHES: Final = True
+DEFAULT_POE_STATE_SWITCHES: Final = True
 
 OPT_PORT_STATE_SWITCHES: Final = "port_state_switches"
 OPT_POE_STATE_SWITCHES: Final = "poe_state_switches"

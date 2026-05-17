@@ -60,8 +60,8 @@ Advanced settings include:
 |                                          Name                                           |  Default   |
 |-----------------------------------------------------------------------------------------|------------|
 | Update interval                                                                         | 30 seconds |
-| Enabling or disabling [port state switches](docs/controls.md#port-state-switch)         |  Disabled  |
-| Enabling or disabling [port PoE state switches](docs/controls.md#port-poe-state-switch) |  Disabled  |
+| Enabling or disabling [port state switches](docs/controls.md#port-state-switch)         |  Enabled   |
+| Enabling or disabling [port PoE state switches](docs/controls.md#port-poe-state-switch) |  Enabled   |
 
 
 ![Options 1/2](docs/images/options_1.png)
